@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>wordpad and paint</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+    radial-gradient(circle at top left,#00ff88 0%,transparent 30%),
+    radial-gradient(circle at bottom right,#8b5cf6 0%,transparent 30%),
+    #070b14;
+    overflow:hidden;
+    color:white;
+    padding:20px;
+}
+
+/* GLASS CARD */
+
+.container{
+    width:100%;
+    max-width:750px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+    animation:fade .8s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.title{
+    font-size:2rem;
+    font-weight:700;
+    margin-bottom:20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+/* PLAYER */
+
+.player-box{
+    margin-bottom:20px;
+}
+
+.player-box input{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:1rem;
+    background:white;
+    outline:none;
+}
+
+.start-btn{
+    width:100%;
+    margin-top:15px;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(to right,#00ff88,#00c853);
+    transition:.3s;
+}
+
+.start-btn:hover{
+    transform:scale(1.02);
+}
+
+/* QUIZ */
+
+.quiz{
+    display:none;
+}
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    gap:10px;
+}
+
+.timer{
+    background:#111827;
+    padding:10px 18px;
+    border-radius:15px;
+    font-weight:700;
+    border:1px solid rgba(255,255,255,.1);
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:rgba(255,255,255,.1);
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.progress-bar{
+    height:100%;
+    width:100%;
+    background:linear-gradient(to right,#00ff88,#00c853);
+    transition:1s linear;
+}
+
+.question{
+    font-size:1.3rem;
+    font-weight:600;
+    margin-bottom:20px;
+    line-height:1.5;
+}
+
+.answers{
+    display:grid;
+    gap:15px;
+}
+
+.btn{
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    cursor:pointer;
+    font-size:1rem;
+    text-align:left;
+    background:rgba(255,255,255,.06);
+    color:white;
+    transition:.3s;
+    border:2px solid transparent;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+    border-color:#00ff88;
+    background:rgba(255,255,255,.1);
+}
+
+.correct{
+    background:#00c853 !important;
+    animation:pop .4s ease;
+}
+
+.wrong{
+    background:#ff1744 !important;
+    animation:shake .4s ease;
+}
+
+@keyframes shake{
+    0%,100%{transform:translateX(0);}
+    25%{transform:translateX(-5px);}
+    50%{transform:translateX(5px);}
+    75%{transform:translateX(-3px);}
+}
+
+@keyframes pop{
+    0%{transform:scale(.9);}
+    100%{transform:scale(1);}
+}
+
+.next-btn{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(to right,#00ff88,#00c853);
+    color:white;
+    display:none;
+}
+
+/* RESULT */
+
+.result{
+    display:none;
+    text-align:center;
+}
+
+.result h2{
+    font-size:2.3rem;
+    margin-bottom:15px;
+}
+
+.score{
+    font-size:1.3rem;
+    margin-bottom:20px;
+}
+
+/* LEADERBOARD */
+
+.leaderboard{
+    margin-top:25px;
+    background:rgba(0,0,0,.35);
+    border-radius:20px;
+    padding:20px;
+}
+
+.leaderboard h3{
+    margin-bottom:15px;
+    font-size:1.5rem;
+}
+
+.leader-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(255,255,255,.05);
+    padding:14px;
+    border-radius:15px;
+    margin-bottom:10px;
+    transition:.3s;
+}
+
+.leader-item:hover{
+    transform:scale(1.02);
+}
+
+.rank{
+    font-weight:700;
+    font-size:1.1rem;
+}
+
+.name{
+    flex:1;
+    margin-left:15px;
+}
+
+.points{
+    background:linear-gradient(to right,#00ff88,#00c853);
+    padding:7px 12px;
+    border-radius:10px;
+    font-weight:700;
+    color:black;
+}
+
+.gold{
+    border:2px solid gold;
+}
+
+.silver{
+    border:2px solid silver;
+}
+
+.bronze{
+    border:2px solid #cd7f32;
+}
+
+.restart{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:none;
+    border-radius:18px;
+    font-size:1rem;
+    font-weight:700;
+    cursor:pointer;
+    background:linear-gradient(to right,#8b5cf6,#7c3aed);
+    color:white;
+}
+
+@media(max-width:600px){
+
+    .container{
+        padding:20px;
+    }
+
+    .title{
+        font-size:1.5rem;
+    }
+
+    .question{
+        font-size:1.1rem;
+    }
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- START SCREEN -->
+
+    <div id="startScreen">
+
+        <div class="title">
+            Microsoft Wordpad And Paint
+        </div>
+
+        <div class="player-box">
+            <input type="text" id="playerName" placeholder="Gali magacaaga">
+            <button class="start-btn" onclick="startQuiz()">
+                Bilow
+            </button>
+        </div>
+
+        <div class="leaderboard">
+            <h3>🏆 Leaderboard</h3>
+
+            <div id="leaderboardList"></div>
+        </div>
+
+    </div>
+
+    <!-- QUIZ -->
+
+    <div class="quiz" id="quizBox">
+
+        <div class="top">
+
+            <div>
+                Question <span id="qNum">1</span>
+            </div>
+
+            <div class="timer">
+                ⏳ <span id="time">100</span>s
+            </div>
+
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="question" id="question"></div>
+
+        <div class="answers" id="answers"></div>
+
+        <button class="next-btn" id="nextBtn">
+            Next Question
+        </button>
+
+    </div>
+
+    <!-- RESULT -->
+
+    <div class="result" id="resultBox">
+
+        <h2>Quiz Completed 🎉</h2>
+
+        <div class="score" id="scoreText"></div>
+
+        <button class="restart" onclick="location.reload()">
+            Play Again
+        </button>
+
+    </div>
+
+</div>
+
+<!-- SOUND -->
+<audio id="song1" src="song1.mp3"></audio>
+<audio id="song2" src="song2.mp3"></audio>
+
+<script>
+
+/* QUESTIONS */
+
+const questions = [
+
+{
+question:"Personalize waxaa lagu beddelaa:",
+answers:[
+{text:"Muuqaalka computer-ka",correct:true},
+{text:"Internet-ka",correct:false},
+{text:"Printer-ka",correct:false},
+{text:"Files-ka",correct:false}
+]
+},
+
+{
+question:"Background waxaa loola jeedaa:",
+answers:[
+{text:"Sawirka desktop-ka",correct:true},
+{text:"Keyboard",correct:false},
+{text:"Mouse",correct:false},
+{text:"Speaker",correct:false}
+]
+},
+
+{
+question:"Colors gudaha Personalize waxaa lagu beddelaa:",
+answers:[
+{text:"Midabada Windows",correct:true},
+{text:"Sound-ka",correct:false},
+{text:"Internet-ka",correct:false},
+{text:"Battery-ga",correct:false}
+]
+},
+
+{
+question:"Themes waxaa lagu isticmaalaa:",
+answers:[
+{text:"Qaabka guud ee Windows",correct:true},
+{text:"Music",correct:false},
+{text:"Typing",correct:false},
+{text:"Gaming",correct:false}
+]
+},
+
+{
+question:"Lock Screen waa:",
+answers:[
+{text:"Sawirka screen-ka qufulan",correct:true},
+{text:"Printer",correct:false},
+{text:"Mouse",correct:false},
+{text:"Folder",correct:false}
+]
+},
+
+{
+question:"Fonts waxaa lagu beddelaa:",
+answers:[
+{text:"Nooca faraha",correct:true},
+{text:"Battery",correct:false},
+{text:"Storage",correct:false},
+{text:"Internet",correct:false}
+]
+},
+
+{
+question:"Personalize waxaa lagu furaa:",
+answers:[
+{text:"Right click Desktop → Personalize",correct:true},
+{text:"Browser",correct:false},
+{text:"Task Manager",correct:false},
+{text:"Calculator",correct:false}
+]
+},
+
+{
+question:"System waa:",
+answers:[
+{text:"Qaybta maamulka computer-ka",correct:true},
+{text:"Game",correct:false},
+{text:"Browser",correct:false},
+{text:"Music app",correct:false}
+]
+},
+
+{
+question:"Display waxaa lagu hagaajiyaa:",
+answers:[
+{text:"Iftiinka iyo screen-ka",correct:true},
+{text:"Music",correct:false},
+{text:"Printer",correct:false},
+{text:"Bluetooth",correct:false}
+]
+},
+
+{
+question:"Sound waxaa lagu maamulaa:",
+answers:[
+{text:"Codka",correct:true},
+{text:"Sawirka",correct:false},
+{text:"Battery",correct:false},
+{text:"Mouse",correct:false}
+]
+},
+
+{
+question:"Notifications waa:",
+answers:[
+{text:"Ogeysiisyo",correct:true},
+{text:"Games",correct:false},
+{text:"Videos",correct:false},
+{text:"Printers",correct:false}
+]
+},
+
+{
+question:"Power & Battery waxaa lagu arkaa:",
+answers:[
+{text:"Battery-ga",correct:true},
+{text:"Fonts",correct:false},
+{text:"Keyboard",correct:false},
+{text:"Mouse",correct:false}
+]
+},
+
+{
+question:"Storage waxaa loola jeedaa:",
+answers:[
+{text:"Kaydka computer-ka",correct:true},
+{text:"Internet",correct:false},
+{text:"Bluetooth",correct:false},
+{text:"Speaker",correct:false}
+]
+},
+
+{
+question:"About gudaha System waxaa lagu arkaa:",
+answers:[
+{text:"Macluumaadka PC-ga",correct:true},
+{text:"Games",correct:false},
+{text:"Music",correct:false},
+{text:"Printer",correct:false}
+]
+},
+
+{
+question:"Apps waxaa lagu maamulaa:",
+answers:[
+{text:"Barnaamijyada computer-ka",correct:true},
+{text:"Battery",correct:false},
+{text:"Desktop",correct:false},
+{text:"Bluetooth",correct:false}
+]
+},
+
+{
+question:"Install apps waxaa loola jeedaa:",
+answers:[
+{text:"Ku rakibid apps",correct:true},
+{text:"Delete",correct:false},
+{text:"Copy",correct:false},
+{text:"Print",correct:false}
+]
+},
+
+{
+question:"Uninstall apps waxaa loola jeedaa:",
+answers:[
+{text:"Tirtirid apps",correct:true},
+{text:"Kaydin",correct:false},
+{text:"Daabicid",correct:false},
+{text:"Search",correct:false}
+]
+},
+
+{
+question:"Default apps waa:",
+answers:[
+{text:"Apps-ka caadiga ah",correct:true},
+{text:"Games",correct:false},
+{text:"Files",correct:false},
+{text:"Folders",correct:false}
+]
+},
+
+{
+question:"Startup apps waa:",
+answers:[
+{text:"Apps-ka furma marka PC-gu shidmo",correct:true},
+{text:"Music apps",correct:false},
+{text:"Printing apps",correct:false},
+{text:"Internet apps",correct:false}
+]
+},
+
+{
+question:"Apps uninstall waxaa lagu sameeyaa:",
+answers:[
+{text:"Settings → Apps → Installed Apps",correct:true},
+{text:"Paint",correct:false},
+{text:"Chrome",correct:false},
+{text:"Calculator",correct:false}
+]
+},
+
+{
+question:"Time & Language waxaa lagu hagaajiyaa:",
+answers:[
+{text:"Waqtiga iyo luuqadda",correct:true},
+{text:"Games",correct:false},
+{text:"Videos",correct:false},
+{text:"Storage",correct:false}
+]
+},
+
+{
+question:"Date & Time waxaa lagu beddelaa:",
+answers:[
+{text:"Saacadda iyo taariikhda",correct:true},
+{text:"Fonts",correct:false},
+{text:"Battery",correct:false},
+{text:"Mouse",correct:false}
+]
+},
+
+{
+question:"Language waxaa loola jeedaa:",
+answers:[
+{text:"Luuqad",correct:true},
+{text:"Printer",correct:false},
+{text:"Monitor",correct:false},
+{text:"Speaker",correct:false}
+]
+},
+
+{
+question:"Keyboard gudaha Time & Language waxaa lagu:",
+answers:[
+{text:"Beddelaa luuqadda keyboard-ka",correct:true},
+{text:"Print gareeyaa",correct:false},
+{text:"Delete gareeyaa",correct:false},
+{text:"Resize gareeyaa",correct:false}
+]
+},
+
+{
+question:"Devices waxaa lagu xiraa:",
+answers:[
+{text:"Qalabka computer-ka",correct:true},
+{text:"Games",correct:false},
+{text:"Music",correct:false},
+{text:"Folders",correct:false}
+]
+},
+
+{
+question:"Bluetooth waxaa loo isticmaalaa:",
+answers:[
+{text:"Wireless connection",correct:true},
+{text:"Printing",correct:false},
+{text:"Typing",correct:false},
+{text:"Drawing",correct:false}
+]
+},
+
+{
+question:"Printers gudaha Devices waxaa lagu maamulaa:",
+answers:[
+{text:"Daabacadaha",correct:true},
+{text:"Music",correct:false},
+{text:"Games",correct:false},
+{text:"Videos",correct:false}
+]
+},
+
+{
+question:"Mouse gudaha Devices waa:",
+answers:[
+{text:"Qalab la maamulo",correct:true},
+{text:"Browser",correct:false},
+{text:"Folder",correct:false},
+{text:"Theme",correct:false}
+]
+},
+
+{
+question:"USB devices waa:",
+answers:[
+{text:"Qalab USB ku xirma",correct:true},
+{text:"Games",correct:false},
+{text:"Music",correct:false},
+{text:"Themes",correct:false}
+]
+},
+
+{
+question:"Bluetooth shidid waxaa lagu sameeyaa:",
+answers:[
+{text:"Settings → Devices → Bluetooth → ON",correct:true},
+{text:"Paint",correct:false},
+{text:"WordPad",correct:false},
+{text:"Calculator",correct:false}
+]
+}
+
+];
+
+/* ELEMENTS */
+
+const startScreen = document.getElementById("startScreen");
+const quizBox = document.getElementById("quizBox");
+const resultBox = document.getElementById("resultBox");
+
+const question = document.getElementById("question");
+const answers = document.getElementById("answers");
+const nextBtn = document.getElementById("nextBtn");
+
+const time = document.getElementById("time");
+const progressBar = document.getElementById("progressBar");
+
+const qNum = document.getElementById("qNum");
+const scoreText = document.getElementById("scoreText");
+
+const leaderboardList = document.getElementById("leaderboardList");
+
+const song1 = document.getElementById("song1");
+const song2 = document.getElementById("song2");
+
+let currentQuestion = 0;
+let score = 0;
+let timer = 10000;
+let interval;
+let player = "";
+
+/* START QUIZ */
+
+function startQuiz(){
+
+    player = document.getElementById("playerName").value;
+
+    if(player === ""){
+        alert("Geli magacaaga");
+        return;
+    }
+
+    startScreen.style.display = "none";
+    quizBox.style.display = "block";
+
+    showQuestion();
+    startTimer();
+
+}
+
+/* TIMER */
+
+function startTimer(){
+
+    clearInterval(interval);
+
+    interval = setInterval(()=>{
+
+        timer--;
+
+        time.innerText = timer;
+
+        progressBar.style.width = timer + "%";
+
+        if(timer <= 0){
+
+            clearInterval(interval);
+
+            finishQuiz();
+
+        }
+
+    },1000);
+
+}
+
+/* SHOW QUESTION */
+
+function showQuestion(){
+
+    reset();
+
+    let q = questions[currentQuestion];
+
+    qNum.innerText = currentQuestion + 1;
+
+    question.innerText = q.question;
+
+    q.answers.forEach(answer=>{
+
+        const button = document.createElement("button");
+
+        button.innerText = answer.text;
+
+        button.classList.add("btn");
+
+        button.onclick = ()=>selectAnswer(button,answer.correct);
+
+        answers.appendChild(button);
+
+    });
+
+}
+
+/* RESET */
+
+function reset(){
+
+    nextBtn.style.display = "none";
+
+    answers.innerHTML = "";
+
+}
+
+/* SELECT ANSWER */
+
+function selectAnswer(button,correct){
+
+    const buttons = document.querySelectorAll(".btn");
+
+    buttons.forEach(btn=>btn.disabled = true);
+
+    if(correct){
+
+        button.classList.add("correct");
+
+        score++;
+
+        song1.play();
+
+    }else{
+
+        button.classList.add("wrong");
+
+        song2.play();
+
+    }
+
+    let correctAnswer =
+    questions[currentQuestion].answers.find(a=>a.correct);
+
+    buttons.forEach(btn=>{
+
+        if(btn.innerText === correctAnswer.text){
+
+            btn.classList.add("correct");
+
+        }
+
+    });
+
+    nextBtn.style.display = "block";
+
+}
+
+/* NEXT */
+
+nextBtn.onclick = ()=>{
+
+    currentQuestion++;
+
+    if(currentQuestion < questions.length){
+
+        showQuestion();
+
+    }else{
+
+        finishQuiz();
+
+    }
+
+};
+
+/* FINISH */
+
+function finishQuiz(){
+
+    clearInterval(interval);
+
+    quizBox.style.display = "none";
+
+    resultBox.style.display = "block";
+
+    scoreText.innerHTML =
+    `${player}, waxaad heshay <b>${score}</b> / ${questions.length}`;
+
+    saveLeaderboard();
+
+}
+
+/* LEADERBOARD */
+
+function saveLeaderboard(){
+
+    let players =
+    JSON.parse(localStorage.getItem("excelQuiz")) || [];
+
+    players.push({
+        name:player,
+        score:score
+    });
+
+    players.sort((a,b)=>b.score - a.score);
+
+    players = players.slice(0,10);
+
+    localStorage.setItem(
+        "excelQuiz",
+        JSON.stringify(players)
+    );
+
+    renderLeaderboard();
+
+}
+
+function renderLeaderboard(){
+
+    let players =
+    JSON.parse(localStorage.getItem("excelQuiz")) || [];
+
+    leaderboardList.innerHTML = "";
+
+    players.forEach((player,index)=>{
+
+        const div = document.createElement("div");
+
+        div.classList.add("leader-item");
+
+        if(index === 0) div.classList.add("gold");
+        if(index === 1) div.classList.add("silver");
+        if(index === 2) div.classList.add("bronze");
+
+        div.innerHTML = `
+
+            <div class="rank">
+                ${index + 1}.
+            </div>
+
+            <div class="name">
+                ${player.name}
+            </div>
+
+            <div class="points">
+                ${player.score}
+            </div>
+
+        `;
+
+        leaderboardList.appendChild(div);
+
+    });
+
+}
+
+/* LOAD */
+
+renderLeaderboard();
+
+</script>
+
+</body>
+</html>
